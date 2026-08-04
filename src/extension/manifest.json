@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "RTL & Math Clipboard Sanitizer",
+  "version": "1.2.0",
+  "description": "Copy LLM answers that mix Arabic/Hebrew with LaTeX into Microsoft Word — native equations (MathML→OMML), correct reading order.",
+  "permissions": ["contextMenus", "activeTab", "scripting", "clipboardWrite"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "RTL & Math Clipboard Sanitizer",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

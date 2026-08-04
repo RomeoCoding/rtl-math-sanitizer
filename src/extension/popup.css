@@ -1,0 +1,311 @@
+/* ————— Typesetter's desk, quiet edition —————
+   One accent (vermilion), used exactly twice: the copy button and the RTL
+   badge when active. Everything else is ink on paper. */
+
+:root {
+  --paper: #f7f4ee;
+  --panel: #fffdf9;
+  --ink: #211b14;
+  --ink-soft: #7a7062;
+  --hairline: #e2dbcd;
+  --vermilion: #b5391f;
+  --vermilion-deep: #8e2b16;
+  --serif: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --ui: "Segoe UI", system-ui, sans-serif;
+  --mono: Consolas, "Courier New", monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  width: 780px;
+  margin: 0;
+  padding: 0 18px 18px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--ui);
+  font-size: 13px;
+}
+
+/* ————— Masthead ————— */
+
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0 12px;
+}
+
+.wordmark { display: flex; align-items: center; gap: 10px; }
+
+.wordmark-glyph {
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1;
+  color: var(--panel);
+  background: var(--ink);
+  padding: 6px 8px 8px;
+  letter-spacing: -1px;
+  border-radius: 4px;
+}
+
+.wordmark h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.dir-badge {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  color: var(--ink-soft);
+  transition: all 0.25s;
+}
+.dir-badge[data-dir="rtl"] {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+  color: var(--panel);
+}
+
+/* ————— Galleys ————— */
+
+.galleys {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.galley { display: flex; flex-direction: column; min-width: 0; }
+
+.galley-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+  padding: 0 2px;
+}
+
+.label-meta { display: inline-flex; align-items: center; gap: 8px; text-transform: none; letter-spacing: 0.02em; font-size: 10.5px; }
+
+.edited-badge {
+  font-weight: 700;
+  color: var(--vermilion);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 9.5px;
+}
+
+#steps-info { font-style: normal; }
+
+/* Panes: one bordered surface per column, toolbar fused to the input. */
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  background: var(--panel);
+  overflow: hidden;
+}
+
+/* ————— Toolbar ————— */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 6px;
+  border-bottom: 1px solid var(--hairline);
+  background: var(--paper);
+}
+
+.tool {
+  font-family: var(--mono);
+  font-size: 11px;
+  white-space: nowrap;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 7px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: background 0.15s;
+}
+.tool:hover:not(:disabled) { background: var(--hairline); }
+.tool:disabled { opacity: 0.35; cursor: default; }
+.tool strong, .tool em { font-family: var(--serif); font-size: 12.5px; }
+
+.tool-sep { width: 1px; height: 14px; background: var(--hairline); margin: 0 4px; }
+.tool-gap { flex: 1; }
+
+.btn-spinner {
+  width: 10px; height: 10px;
+  border: 1.5px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  display: none;
+  animation: spin 0.7s linear infinite;
+}
+.tool.loading .btn-spinner { display: inline-block; }
+.tool.loading { pointer-events: none; opacity: 0.6; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ————— Input actions strip ————— */
+
+.pane-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px;
+  border-top: 1px solid var(--hairline);
+  background: var(--paper);
+}
+
+.actions-caption {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+  margin-inline-end: 4px;
+}
+
+/* ————— Input & preview ————— */
+
+#input {
+  height: 320px;
+  resize: none;
+  border: none;
+  background: transparent;
+  padding: 12px 14px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink);
+  outline: none;
+}
+
+.preview {
+  height: 393px; /* toolbar (37) + input (320) + actions (36) */
+  overflow: auto;
+  padding: 14px 16px;
+  font-family: var(--serif);
+  font-size: 14.5px;
+  line-height: 1.65;
+  outline: none;
+}
+.preview:empty::before {
+  content: "Preview appears here.";
+  color: var(--ink-soft);
+  font-style: italic;
+}
+.preview h1, .preview h2, .preview h3 { font-family: var(--serif); margin: 0.6em 0 0.35em; }
+.preview h1 { font-size: 1.4em; }
+.preview p { margin: 0.5em 0; }
+/* Display math stays internally LTR even in RTL context (KaTeX mirrors
+   aligned columns otherwise). */
+.preview .katex-display { margin: 0.7em 0; overflow-x: auto; overflow-y: hidden; direction: ltr; }
+.preview table { border-collapse: collapse; margin: 0.6em 0; }
+.preview td, .preview th { border: 1px solid var(--hairline); padding: 4px 10px; }
+.preview code { font-family: var(--mono); background: var(--paper); padding: 1px 4px; font-size: 0.85em; }
+.preview blockquote { border-inline-start: 3px solid var(--hairline); margin-inline-start: 0; padding-inline-start: 12px; color: var(--ink-soft); }
+
+/* ————— Footer ————— */
+
+.press {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.target-group {
+  display: inline-flex;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.target {
+  font-family: var(--ui);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0 14px;
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.target + .target { border-inline-start: 1px solid var(--hairline); }
+.target:hover { color: var(--ink); }
+.target[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+.style-field select:disabled { opacity: 0.4; cursor: default; }
+
+.style-field select {
+  height: 40px;
+  font-family: var(--ui);
+  font-size: 12px;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--ink);
+  padding: 0 8px;
+  cursor: pointer;
+}
+.style-field select:focus { outline: none; border-color: var(--ink-soft); }
+
+.btn-copy {
+  flex: 1;
+  height: 40px;
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  background: var(--vermilion);
+  color: #fff8f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.18s, transform 0.08s;
+}
+.btn-copy:hover:not(:disabled) { background: #a03219; }
+.btn-copy:disabled { background: var(--hairline); color: var(--ink-soft); cursor: default; }
+.btn-copy:active { transform: translateY(1px); }
+.btn-copy.success { background: #1d5c56; }
+.btn-copy.failure { background: var(--ink); }
+
+.copy-label {
+  font-family: var(--serif);
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* ————— Focus visibility (keyboard) ————— */
+
+.tool:focus-visible,
+.btn-copy:focus-visible,
+.style-field select:focus-visible,
+.dir-badge:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
